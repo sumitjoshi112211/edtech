@@ -108,8 +108,9 @@ const Programs = () => {
     }
 
     return () => {
-      if (cardsRef.current) {
+      if (cardsRef.current && observer) {
         observer.unobserve(cardsRef.current);
+        observer.disconnect();
       }
     };
   }, []);

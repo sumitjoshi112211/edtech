@@ -27,7 +27,7 @@ const WebDevelopmentDetail = () => {
       { ref: projectsRef, selector: '.project-card' }
     ];
 
-    observers.forEach(({ ref, selector }) => {
+    const observerInstances = observers.map(({ ref, selector }) => {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -48,12 +48,15 @@ const WebDevelopmentDetail = () => {
       if (ref.current) {
         observer.observe(ref.current);
       }
+      
+      return { observer, ref };
     });
 
     return () => {
-      observers.forEach(({ ref }) => {
-        if (ref.current) {
-          // Cleanup observers
+      observerInstances.forEach(({ observer, ref }) => {
+        if (observer) {
+          observer.unobserve(ref.current);
+          observer.disconnect();
         }
       });
     };
