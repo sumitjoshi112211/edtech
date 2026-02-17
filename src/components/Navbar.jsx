@@ -28,6 +28,10 @@ export default function Navbar() {
     setIsMenuOpen(false);
   };
 
+  const handleAwsCloudClick = () => {
+    setIsMenuOpen(false);
+  };
+
   useEffect(() => {
     if (navRef.current) {
       setTimeout(() => {
@@ -89,6 +93,16 @@ export default function Navbar() {
                 Contact Us
               </Link>
             </li>
+
+            <li>
+              <Link
+                to="/aws-cloud"
+                onClick={handleAwsCloudClick}
+                className="relative hover:text-purple-600 transition duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-purple-600 after:transition-all after:duration-300 hover:after:w-full"
+              >
+                AWS Cloud
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -135,6 +149,15 @@ export default function Navbar() {
                   className="block py-2 hover:text-purple-600 transition duration-300"
                 >
                   Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/aws-cloud"
+                  onClick={handleAwsCloudClick}
+                  className="block py-2 hover:text-purple-600 transition duration-300"
+                >
+                  AWS Cloud
                 </Link>
               </li>
             </ul>

@@ -29,6 +29,9 @@ import CyberSecurityDetail from "./pages/programs/CyberSecurityDetail";
 import AWSCloudDetail from "./pages/programs/AWSCloudDetail";
 import NanobiotechDetail from "./pages/programs/NanobiotechDetail";
 import UIUXDetail from "./pages/programs/UIUXDetail";
+import AwsCloud from "./pages/AwsCloud";
+import AwsCourseDetails from "./pages/AwsCourseDetails.jsx";
+
 
 
 export default function App() {
@@ -84,6 +87,9 @@ export default function App() {
         <Route path="/programs/awscloud" element={<AWSCloudDetail />} />
         <Route path="/programs/nanobiotech" element={<NanobiotechDetail />} />
         <Route path="/programs/uiux" element={<UIUXDetail />} />
+        <Route path="/aws-cloud" element={<AwsCloud />} />
+        <Route path="/aws-course-details" element={<AwsCourseDetails />} />
+
         
        </Routes>
     </>
