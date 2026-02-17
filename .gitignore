@@ -19,3 +19,9 @@ Thumbs.db
 # Logs
 *.log
 .cache/
+node_modules/
+.env
+dist/
+build/
+*.log
+
